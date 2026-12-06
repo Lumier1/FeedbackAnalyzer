@@ -8,7 +8,24 @@ namespace FeedbackAnalyzer
         public ClientForm()
         {
             InitializeComponent();
+            ApplyTheme();
             InitializeFormDefaults();
+        }
+
+        private void ApplyTheme()
+        {
+            EchoTheme.StyleForm(this);
+            EchoTheme.AttachPulseHeader(pnlHeader, "ОСТАВИТЬ ОТЗЫВ", "Обратная связь EchoPulse  •  Конфиденциальная отправка", false);
+            EchoTheme.StyleCardPanel(pnlCard, EchoTheme.AccentTurquoise, 12);
+
+            EchoTheme.StyleTextBox(txtAuthor, EchoTheme.AccentTurquoise);
+            EchoTheme.StyleTextBox(txtDate, EchoTheme.AccentSky);
+            EchoTheme.StyleTextBox(txtRating, EchoTheme.AccentLime);
+            EchoTheme.StyleTextBox(txtComment, EchoTheme.AccentTurquoise);
+            EchoTheme.StyleComboBox(cmbCategory);
+
+            EchoTheme.StylePrimaryButton(btnSubmit, EchoTheme.AccentLime, EchoTheme.AccentTurquoise, 10);
+            EchoTheme.StyleSecondaryButton(btnClose, EchoTheme.AccentSky, 10);
         }
 
         private void InitializeFormDefaults()
@@ -82,27 +99,22 @@ namespace FeedbackAnalyzer
 
         private void ClientForm_Load(object sender, EventArgs e)
         {
-
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
-
         }
 
         private void label2_Click(object sender, EventArgs e)
         {
-
         }
 
         private void label3_Click(object sender, EventArgs e)
         {
-
         }
 
         private void label4_Click(object sender, EventArgs e)
         {
-
         }
     }
 }

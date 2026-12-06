@@ -8,6 +8,15 @@ namespace FeedbackAnalyzer
         public MainForm()
         {
             InitializeComponent();
+            ApplyTheme();
+        }
+
+        private void ApplyTheme()
+        {
+            EchoTheme.StyleForm(this);
+            EchoTheme.AttachPulseHeader(pnlHeader, "ECHOPULSE", "Модуль оценки удовлетворенности пользователей", true);
+            EchoTheme.StylePrimaryButton(btnGuest, EchoTheme.AccentLime, EchoTheme.AccentTurquoise, 12);
+            EchoTheme.StyleSecondaryButton(btnAdmin, EchoTheme.AccentSky, 12);
         }
 
         private void btnGuest_Click(object sender, EventArgs e)

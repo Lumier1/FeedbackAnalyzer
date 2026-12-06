@@ -29,6 +29,9 @@ namespace FeedbackAnalyzer
         /// </summary>
         private void InitializeComponent()
         {
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.pnlSidebar = new System.Windows.Forms.Panel();
+            this.lblFiltersTitle = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
             this.cmbFilterCategory = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
@@ -36,135 +39,360 @@ namespace FeedbackAnalyzer
             this.chkOnlyCritical = new System.Windows.Forms.CheckBox();
             this.btnReset = new System.Windows.Forms.Button();
             this.btnRefresh = new System.Windows.Forms.Button();
+            this.lblLegend = new System.Windows.Forms.Label();
+            this.pnlKpiTotal = new System.Windows.Forms.Panel();
+            this.lblKpiTotalCaption = new System.Windows.Forms.Label();
+            this.lblKpiTotalValue = new System.Windows.Forms.Label();
+            this.pnlKpiAvg = new System.Windows.Forms.Panel();
+            this.lblKpiAvgCaption = new System.Windows.Forms.Label();
+            this.lblKpiAvgValue = new System.Windows.Forms.Label();
+            this.pnlKpiCritical = new System.Windows.Forms.Panel();
+            this.lblKpiCriticalCaption = new System.Windows.Forms.Label();
+            this.lblKpiCriticalValue = new System.Windows.Forms.Label();
+            this.pnlTableWrap = new System.Windows.Forms.Panel();
             this.dgvReviews = new System.Windows.Forms.DataGridView();
+            this.pnlStats = new System.Windows.Forms.Panel();
             this.label3 = new System.Windows.Forms.Label();
             this.txtStats = new System.Windows.Forms.TextBox();
+            this.pnlSidebar.SuspendLayout();
+            this.pnlKpiTotal.SuspendLayout();
+            this.pnlKpiAvg.SuspendLayout();
+            this.pnlKpiCritical.SuspendLayout();
+            this.pnlTableWrap.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReviews)).BeginInit();
+            this.pnlStats.SuspendLayout();
             this.SuspendLayout();
+            // 
+            // pnlHeader
+            // 
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(0, 0);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(1120, 76);
+            this.pnlHeader.TabIndex = 0;
+            // 
+            // pnlSidebar
+            // 
+            this.pnlSidebar.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)));
+            this.pnlSidebar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(28)))), ((int)(((byte)(43)))));
+            this.pnlSidebar.Controls.Add(this.lblLegend);
+            this.pnlSidebar.Controls.Add(this.btnRefresh);
+            this.pnlSidebar.Controls.Add(this.btnReset);
+            this.pnlSidebar.Controls.Add(this.chkOnlyCritical);
+            this.pnlSidebar.Controls.Add(this.cmbFilterRating);
+            this.pnlSidebar.Controls.Add(this.label2);
+            this.pnlSidebar.Controls.Add(this.cmbFilterCategory);
+            this.pnlSidebar.Controls.Add(this.label1);
+            this.pnlSidebar.Controls.Add(this.lblFiltersTitle);
+            this.pnlSidebar.Location = new System.Drawing.Point(16, 92);
+            this.pnlSidebar.Name = "pnlSidebar";
+            this.pnlSidebar.Size = new System.Drawing.Size(238, 572);
+            this.pnlSidebar.TabIndex = 1;
+            // 
+            // lblFiltersTitle
+            // 
+            this.lblFiltersTitle.AutoSize = true;
+            this.lblFiltersTitle.Font = new System.Drawing.Font("Benzin-Bold", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblFiltersTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
+            this.lblFiltersTitle.Location = new System.Drawing.Point(18, 18);
+            this.lblFiltersTitle.Name = "lblFiltersTitle";
+            this.lblFiltersTitle.Size = new System.Drawing.Size(102, 19);
+            this.lblFiltersTitle.TabIndex = 0;
+            this.lblFiltersTitle.Text = "ФИЛЬТРЫ";
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 18);
+            this.label1.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(20)))), ((int)(((byte)(224)))), ((int)(((byte)(200)))));
+            this.label1.Location = new System.Drawing.Point(18, 56);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(63, 13);
-            this.label1.TabIndex = 0;
+            this.label1.Size = new System.Drawing.Size(80, 22);
+            this.label1.TabIndex = 1;
             this.label1.Text = "Категория:";
             // 
             // cmbFilterCategory
             // 
             this.cmbFilterCategory.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbFilterCategory.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.cmbFilterCategory.FormattingEnabled = true;
-            this.cmbFilterCategory.Location = new System.Drawing.Point(15, 54);
+            this.cmbFilterCategory.Location = new System.Drawing.Point(18, 84);
             this.cmbFilterCategory.Name = "cmbFilterCategory";
-            this.cmbFilterCategory.Size = new System.Drawing.Size(121, 21);
-            this.cmbFilterCategory.TabIndex = 1;
+            this.cmbFilterCategory.Size = new System.Drawing.Size(202, 32);
+            this.cmbFilterCategory.TabIndex = 2;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 107);
+            this.label2.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
+            this.label2.Location = new System.Drawing.Point(18, 134);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(48, 13);
-            this.label2.TabIndex = 2;
+            this.label2.Size = new System.Drawing.Size(60, 22);
+            this.label2.TabIndex = 3;
             this.label2.Text = "Оценка:";
             // 
             // cmbFilterRating
             // 
             this.cmbFilterRating.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbFilterRating.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.cmbFilterRating.FormattingEnabled = true;
-            this.cmbFilterRating.Location = new System.Drawing.Point(15, 145);
+            this.cmbFilterRating.Location = new System.Drawing.Point(18, 162);
             this.cmbFilterRating.Name = "cmbFilterRating";
-            this.cmbFilterRating.Size = new System.Drawing.Size(121, 21);
-            this.cmbFilterRating.TabIndex = 3;
+            this.cmbFilterRating.Size = new System.Drawing.Size(202, 32);
+            this.cmbFilterRating.TabIndex = 4;
             // 
             // chkOnlyCritical
             // 
             this.chkOnlyCritical.AutoSize = true;
-            this.chkOnlyCritical.Location = new System.Drawing.Point(15, 191);
+            this.chkOnlyCritical.BackColor = System.Drawing.Color.Transparent;
+            this.chkOnlyCritical.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.chkOnlyCritical.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.chkOnlyCritical.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(138)))), ((int)(((byte)(165)))));
+            this.chkOnlyCritical.Location = new System.Drawing.Point(18, 214);
             this.chkOnlyCritical.Name = "chkOnlyCritical";
-            this.chkOnlyCritical.Size = new System.Drawing.Size(156, 17);
-            this.chkOnlyCritical.TabIndex = 4;
+            this.chkOnlyCritical.Size = new System.Drawing.Size(192, 21);
+            this.chkOnlyCritical.TabIndex = 5;
             this.chkOnlyCritical.Text = "Только критические (1–2)";
-            this.chkOnlyCritical.UseVisualStyleBackColor = true;
+            this.chkOnlyCritical.UseVisualStyleBackColor = false;
             // 
             // btnReset
             // 
-            this.btnReset.Location = new System.Drawing.Point(15, 244);
+            this.btnReset.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnReset.Location = new System.Drawing.Point(18, 266);
             this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(156, 46);
-            this.btnReset.TabIndex = 5;
+            this.btnReset.Size = new System.Drawing.Size(202, 46);
+            this.btnReset.TabIndex = 6;
             this.btnReset.Text = "Сбросить фильтры";
-            this.btnReset.UseVisualStyleBackColor = true;
+            this.btnReset.UseVisualStyleBackColor = false;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
             // btnRefresh
             // 
-            this.btnRefresh.Location = new System.Drawing.Point(15, 321);
+            this.btnRefresh.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.btnRefresh.Location = new System.Drawing.Point(18, 326);
             this.btnRefresh.Name = "btnRefresh";
-            this.btnRefresh.Size = new System.Drawing.Size(156, 49);
-            this.btnRefresh.TabIndex = 6;
+            this.btnRefresh.Size = new System.Drawing.Size(202, 46);
+            this.btnRefresh.TabIndex = 7;
             this.btnRefresh.Text = "Обновить данные";
-            this.btnRefresh.UseVisualStyleBackColor = true;
+            this.btnRefresh.UseVisualStyleBackColor = false;
             this.btnRefresh.Click += new System.EventHandler(this.btnRefresh_Click);
+            // 
+            // lblLegend
+            // 
+            this.lblLegend.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.lblLegend.Font = new System.Drawing.Font("Segoe UI", 8.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblLegend.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(134)))), ((int)(((byte)(164)))), ((int)(((byte)(194)))));
+            this.lblLegend.Location = new System.Drawing.Point(18, 466);
+            this.lblLegend.Name = "lblLegend";
+            this.lblLegend.Size = new System.Drawing.Size(202, 88);
+            this.lblLegend.TabIndex = 8;
+            this.lblLegend.Text = "Индикация таблицы:\r\n■ Бордовый — критический (1–2)\r\n■ Хранилище: reviews.csv\r\n■ Автообновление сводки";
+            // 
+            // pnlKpiTotal
+            // 
+            this.pnlKpiTotal.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(28)))), ((int)(((byte)(43)))));
+            this.pnlKpiTotal.Controls.Add(this.lblKpiTotalValue);
+            this.pnlKpiTotal.Controls.Add(this.lblKpiTotalCaption);
+            this.pnlKpiTotal.Location = new System.Drawing.Point(270, 92);
+            this.pnlKpiTotal.Name = "pnlKpiTotal";
+            this.pnlKpiTotal.Size = new System.Drawing.Size(268, 76);
+            this.pnlKpiTotal.TabIndex = 2;
+            // 
+            // lblKpiTotalCaption
+            // 
+            this.lblKpiTotalCaption.AutoSize = true;
+            this.lblKpiTotalCaption.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblKpiTotalCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(134)))), ((int)(((byte)(164)))), ((int)(((byte)(194)))));
+            this.lblKpiTotalCaption.Location = new System.Drawing.Point(16, 12);
+            this.lblKpiTotalCaption.Name = "lblKpiTotalCaption";
+            this.lblKpiTotalCaption.Size = new System.Drawing.Size(104, 19);
+            this.lblKpiTotalCaption.TabIndex = 0;
+            this.lblKpiTotalCaption.Text = "ВСЕГО ОТЗЫВОВ";
+            // 
+            // lblKpiTotalValue
+            // 
+            this.lblKpiTotalValue.AutoSize = true;
+            this.lblKpiTotalValue.Font = new System.Drawing.Font("Benzin-Bold", 17F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblKpiTotalValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(56)))), ((int)(((byte)(189)))), ((int)(((byte)(248)))));
+            this.lblKpiTotalValue.Location = new System.Drawing.Point(15, 34);
+            this.lblKpiTotalValue.Name = "lblKpiTotalValue";
+            this.lblKpiTotalValue.Size = new System.Drawing.Size(40, 32);
+            this.lblKpiTotalValue.TabIndex = 1;
+            this.lblKpiTotalValue.Text = "0";
+            // 
+            // pnlKpiAvg
+            // 
+            this.pnlKpiAvg.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(28)))), ((int)(((byte)(43)))));
+            this.pnlKpiAvg.Controls.Add(this.lblKpiAvgValue);
+            this.pnlKpiAvg.Controls.Add(this.lblKpiAvgCaption);
+            this.pnlKpiAvg.Location = new System.Drawing.Point(554, 92);
+            this.pnlKpiAvg.Name = "pnlKpiAvg";
+            this.pnlKpiAvg.Size = new System.Drawing.Size(268, 76);
+            this.pnlKpiAvg.TabIndex = 3;
+            // 
+            // lblKpiAvgCaption
+            // 
+            this.lblKpiAvgCaption.AutoSize = true;
+            this.lblKpiAvgCaption.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblKpiAvgCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(134)))), ((int)(((byte)(164)))), ((int)(((byte)(194)))));
+            this.lblKpiAvgCaption.Location = new System.Drawing.Point(16, 12);
+            this.lblKpiAvgCaption.Name = "lblKpiAvgCaption";
+            this.lblKpiAvgCaption.Size = new System.Drawing.Size(140, 19);
+            this.lblKpiAvgCaption.TabIndex = 0;
+            this.lblKpiAvgCaption.Text = "ОБЩИЙ СРЕДНИЙ БАЛЛ";
+            // 
+            // lblKpiAvgValue
+            // 
+            this.lblKpiAvgValue.AutoSize = true;
+            this.lblKpiAvgValue.Font = new System.Drawing.Font("Benzin-Bold", 17F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblKpiAvgValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(255)))), ((int)(((byte)(107)))));
+            this.lblKpiAvgValue.Location = new System.Drawing.Point(15, 34);
+            this.lblKpiAvgValue.Name = "lblKpiAvgValue";
+            this.lblKpiAvgValue.Size = new System.Drawing.Size(80, 32);
+            this.lblKpiAvgValue.TabIndex = 1;
+            this.lblKpiAvgValue.Text = "0.00";
+            // 
+            // pnlKpiCritical
+            // 
+            this.pnlKpiCritical.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlKpiCritical.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(28)))), ((int)(((byte)(43)))));
+            this.pnlKpiCritical.Controls.Add(this.lblKpiCriticalValue);
+            this.pnlKpiCritical.Controls.Add(this.lblKpiCriticalCaption);
+            this.pnlKpiCritical.Location = new System.Drawing.Point(838, 92);
+            this.pnlKpiCritical.Name = "pnlKpiCritical";
+            this.pnlKpiCritical.Size = new System.Drawing.Size(266, 76);
+            this.pnlKpiCritical.TabIndex = 4;
+            // 
+            // lblKpiCriticalCaption
+            // 
+            this.lblKpiCriticalCaption.AutoSize = true;
+            this.lblKpiCriticalCaption.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblKpiCriticalCaption.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(134)))), ((int)(((byte)(164)))), ((int)(((byte)(194)))));
+            this.lblKpiCriticalCaption.Location = new System.Drawing.Point(16, 12);
+            this.lblKpiCriticalCaption.Name = "lblKpiCriticalCaption";
+            this.lblKpiCriticalCaption.Size = new System.Drawing.Size(136, 19);
+            this.lblKpiCriticalCaption.TabIndex = 0;
+            this.lblKpiCriticalCaption.Text = "КРИТИЧЕСКИХ (1–2)";
+            // 
+            // lblKpiCriticalValue
+            // 
+            this.lblKpiCriticalValue.AutoSize = true;
+            this.lblKpiCriticalValue.Font = new System.Drawing.Font("Benzin-Bold", 17F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.lblKpiCriticalValue.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(117)))), ((int)(((byte)(148)))));
+            this.lblKpiCriticalValue.Location = new System.Drawing.Point(15, 34);
+            this.lblKpiCriticalValue.Name = "lblKpiCriticalValue";
+            this.lblKpiCriticalValue.Size = new System.Drawing.Size(40, 32);
+            this.lblKpiCriticalValue.TabIndex = 1;
+            this.lblKpiCriticalValue.Text = "0";
+            // 
+            // pnlTableWrap
+            // 
+            this.pnlTableWrap.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlTableWrap.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(28)))), ((int)(((byte)(43)))));
+            this.pnlTableWrap.Controls.Add(this.dgvReviews);
+            this.pnlTableWrap.Location = new System.Drawing.Point(270, 182);
+            this.pnlTableWrap.Name = "pnlTableWrap";
+            this.pnlTableWrap.Padding = new System.Windows.Forms.Padding(8);
+            this.pnlTableWrap.Size = new System.Drawing.Size(834, 314);
+            this.pnlTableWrap.TabIndex = 5;
             // 
             // dgvReviews
             // 
             this.dgvReviews.AllowUserToAddRows = false;
+            this.dgvReviews.AllowUserToDeleteRows = false;
+            this.dgvReviews.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dgvReviews.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvReviews.Location = new System.Drawing.Point(200, 12);
+            this.dgvReviews.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvReviews.Location = new System.Drawing.Point(8, 8);
             this.dgvReviews.Name = "dgvReviews";
             this.dgvReviews.ReadOnly = true;
             this.dgvReviews.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvReviews.Size = new System.Drawing.Size(692, 537);
-            this.dgvReviews.TabIndex = 7;
+            this.dgvReviews.Size = new System.Drawing.Size(818, 298);
+            this.dgvReviews.TabIndex = 0;
+            // 
+            // pnlStats
+            // 
+            this.pnlStats.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.pnlStats.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(18)))), ((int)(((byte)(28)))), ((int)(((byte)(43)))));
+            this.pnlStats.Controls.Add(this.txtStats);
+            this.pnlStats.Controls.Add(this.label3);
+            this.pnlStats.Location = new System.Drawing.Point(270, 510);
+            this.pnlStats.Name = "pnlStats";
+            this.pnlStats.Size = new System.Drawing.Size(834, 154);
+            this.pnlStats.TabIndex = 6;
             // 
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(12, 397);
+            this.label3.Font = new System.Drawing.Font("Bebas Neue Cyrillic", 13.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(124)))), ((int)(((byte)(255)))), ((int)(((byte)(107)))));
+            this.label3.Location = new System.Drawing.Point(16, 10);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(126, 13);
-            this.label3.TabIndex = 8;
-            this.label3.Text = "Аналитическая сводка:";
+            this.label3.Size = new System.Drawing.Size(224, 21);
+            this.label3.TabIndex = 0;
+            this.label3.Text = "Аналитическая сводка по категориям:";
             // 
             // txtStats
             // 
+            this.txtStats.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtStats.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(13)))), ((int)(((byte)(21)))), ((int)(((byte)(34)))));
+            this.txtStats.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.txtStats.Font = new System.Drawing.Font("Consolas", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.txtStats.Location = new System.Drawing.Point(15, 432);
+            this.txtStats.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(216)))), ((int)(((byte)(243)))), ((int)(((byte)(255)))));
+            this.txtStats.Location = new System.Drawing.Point(16, 36);
             this.txtStats.Multiline = true;
             this.txtStats.Name = "txtStats";
             this.txtStats.ReadOnly = true;
             this.txtStats.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtStats.Size = new System.Drawing.Size(121, 20);
-            this.txtStats.TabIndex = 9;
+            this.txtStats.Size = new System.Drawing.Size(802, 106);
+            this.txtStats.TabIndex = 1;
             // 
             // AdminForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(904, 561);
-            this.Controls.Add(this.txtStats);
-            this.Controls.Add(this.label3);
-            this.Controls.Add(this.dgvReviews);
-            this.Controls.Add(this.btnRefresh);
-            this.Controls.Add(this.btnReset);
-            this.Controls.Add(this.chkOnlyCritical);
-            this.Controls.Add(this.cmbFilterRating);
-            this.Controls.Add(this.label2);
-            this.Controls.Add(this.cmbFilterCategory);
-            this.Controls.Add(this.label1);
+            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(11)))), ((int)(((byte)(17)))), ((int)(((byte)(27)))));
+            this.ClientSize = new System.Drawing.Size(1120, 680);
+            this.Controls.Add(this.pnlStats);
+            this.Controls.Add(this.pnlTableWrap);
+            this.Controls.Add(this.pnlKpiCritical);
+            this.Controls.Add(this.pnlKpiAvg);
+            this.Controls.Add(this.pnlKpiTotal);
+            this.Controls.Add(this.pnlSidebar);
+            this.Controls.Add(this.pnlHeader);
+            this.MinimumSize = new System.Drawing.Size(960, 620);
             this.Name = "AdminForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Панель администратора — Аналитика отзывов";
+            this.Text = "Панель администратора — Аналитика EchoPulse";
+            this.pnlSidebar.ResumeLayout(false);
+            this.pnlSidebar.PerformLayout();
+            this.pnlKpiTotal.ResumeLayout(false);
+            this.pnlKpiTotal.PerformLayout();
+            this.pnlKpiAvg.ResumeLayout(false);
+            this.pnlKpiAvg.PerformLayout();
+            this.pnlKpiCritical.ResumeLayout(false);
+            this.pnlKpiCritical.PerformLayout();
+            this.pnlTableWrap.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvReviews)).EndInit();
+            this.pnlStats.ResumeLayout(false);
+            this.pnlStats.PerformLayout();
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
 
+        private System.Windows.Forms.Panel pnlHeader;
+        private System.Windows.Forms.Panel pnlSidebar;
+        private System.Windows.Forms.Label lblFiltersTitle;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.ComboBox cmbFilterCategory;
         private System.Windows.Forms.Label label2;
@@ -172,7 +400,19 @@ namespace FeedbackAnalyzer
         private System.Windows.Forms.CheckBox chkOnlyCritical;
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.Button btnRefresh;
+        private System.Windows.Forms.Label lblLegend;
+        private System.Windows.Forms.Panel pnlKpiTotal;
+        private System.Windows.Forms.Label lblKpiTotalCaption;
+        private System.Windows.Forms.Label lblKpiTotalValue;
+        private System.Windows.Forms.Panel pnlKpiAvg;
+        private System.Windows.Forms.Label lblKpiAvgCaption;
+        private System.Windows.Forms.Label lblKpiAvgValue;
+        private System.Windows.Forms.Panel pnlKpiCritical;
+        private System.Windows.Forms.Label lblKpiCriticalCaption;
+        private System.Windows.Forms.Label lblKpiCriticalValue;
+        private System.Windows.Forms.Panel pnlTableWrap;
         private System.Windows.Forms.DataGridView dgvReviews;
+        private System.Windows.Forms.Panel pnlStats;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtStats;
     }
