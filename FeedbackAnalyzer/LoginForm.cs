@@ -18,7 +18,7 @@ namespace FeedbackAnalyzer
         private void ApplyTheme()
         {
             EchoTheme.StyleForm(this);
-            EchoTheme.AttachPulseHeader(pnlHeader, "АВТОРИЗАЦИЯ", "Панель доступа EchoPulse Admin", false);
+            EchoTheme.StyleHeaderPanel(pnlHeader, showPulse: false);
             EchoTheme.StyleCardPanel(pnlCard, EchoTheme.AccentSky, 12);
             EchoTheme.StyleTextBox(txtPassword, EchoTheme.AccentTurquoise);
             EchoTheme.StylePrimaryButton(btnLogin, EchoTheme.AccentTurquoise, EchoTheme.AccentSky, 10);
@@ -55,11 +55,6 @@ namespace FeedbackAnalyzer
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
         {
             txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
-        }
-
-        private void pnlHeader_Paint(object sender, PaintEventArgs e)
-        {
-
         }
     }
 }

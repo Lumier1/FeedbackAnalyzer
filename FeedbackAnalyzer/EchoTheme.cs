@@ -8,6 +8,7 @@ namespace FeedbackAnalyzer
     /// <summary>
     /// Единая темная тема оформления EchoPulse (салатовый, бирюзовый, голубой).
     /// Реализована на стандартном GDI+ без сторонних библиотек.
+    /// Все текстовые элементы шапок вынесены в конструктор Visual Studio для свободного редактирования.
     /// </summary>
     public static class EchoTheme
     {
@@ -26,29 +27,16 @@ namespace FeedbackAnalyzer
 
         // Текст и статусы
         public static readonly Color TextPrimary = Color.FromArgb(234, 246, 255);   // #EAF6FF
-        public static readonly Color TextMuted = Color.FromArgb(134, 164, 194);     // #86A4C2
+        public static readonly Color TextMuted = Color.FromArgb(138, 168, 198);     // #8AA8C6
         public static readonly Color TextOnAccent = Color.FromArgb(7, 19, 26);      // #07131A
 
-        // Критические отзывы (оценка 1–2) и высокие оценки (5)
+        // Критические отзывы (оценка 1–2)
         public static readonly Color CriticalRowBg = Color.FromArgb(58, 24, 38);    // #3A1826
         public static readonly Color CriticalRowSel = Color.FromArgb(92, 34, 56);   // #5C2238
         public static readonly Color CriticalAccent = Color.FromArgb(255, 117, 148);// #FF7594
         public static readonly Color CriticalText = Color.FromArgb(255, 196, 210);  // #FFC4D2
 
         public static readonly Color SelectionBg = Color.FromArgb(21, 71, 89);      // #154759
-
-        // Безопасное создание шрифта (если пользовательский шрифт не найден — fallback на Segoe UI)
-        public static Font CreateFont(string familyName, float size, FontStyle style)
-        {
-            try
-            {
-                return new Font(familyName, size, style, GraphicsUnit.Point, ((byte)(204)));
-            }
-            catch
-            {
-                return new Font("Segoe UI", size, style, GraphicsUnit.Point, ((byte)(204)));
-            }
-        }
 
         // Создание скругленного прямоугольника для GDI+
         public static GraphicsPath CreateRoundedPath(Rectangle rect, int radius)
@@ -78,23 +66,35 @@ namespace FeedbackAnalyzer
             form.ForeColor = TextPrimary;
         }
 
-        // Отрисовка фирменной шапки EchoPulse с градиентом и линией пульса
-        public static void AttachPulseHeader(Panel headerPanel, string title, string subtitle, bool largeTitle)
+        /// <summary>
+        /// Оформляет фон шапки (градиент + нижняя неоновая линия).
+        /// Весь текст внутри шапки задается обычными Label в конструкторе Visual Studio!
+        /// Если захочется вернуть линию пульса на какой-либо форме, передайте showPulse: true.
+        /// </summary>
+        public static void StyleHeaderPanel(Panel headerPanel, bool showPulse = false)
         {
             headerPanel.BackColor = BgHeader;
             EnableDoubleBuffering(headerPanel);
             headerPanel.Resize += (s, e) => headerPanel.Invalidate();
 
+            // Делаем все дочерние Label прозрачными, чтобы сквозь них был виден градиент шапки
+            foreach (Control child in headerPanel.Controls)
+            {
+                if (child is Label)
+                {
+                    child.BackColor = Color.Transparent;
+                }
+            }
+
             headerPanel.Paint += (s, e) =>
             {
                 Graphics g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
 
                 Rectangle rect = headerPanel.ClientRectangle;
                 if (rect.Width <= 0 || rect.Height <= 0) return;
 
-                // Градиентный фон шапки
+                // Темный градиентный фон шапки
                 using (var bgBrush = new LinearGradientBrush(
                     rect,
                     Color.FromArgb(16, 28, 46),
@@ -104,10 +104,12 @@ namespace FeedbackAnalyzer
                     g.FillRectangle(bgBrush, rect);
                 }
 
-                // Декоративная линия пульса EchoPulse в правой части шапки
-                DrawPulseWave(g, rect);
+                if (showPulse)
+                {
+                    DrawPulseWave(g, rect);
+                }
 
-                // Нижняя неоновая градиентная полоса (салатовый -> бирюзовый -> голубой)
+                // Нижняя градиентная линия (салатовый -> бирюзовый -> голубой)
                 var lineRect = new Rectangle(0, rect.Height - 3, rect.Width, 3);
                 using (var lineBrush = new LinearGradientBrush(lineRect, AccentLime, AccentSky, LinearGradientMode.Horizontal))
                 {
@@ -119,40 +121,13 @@ namespace FeedbackAnalyzer
                     lineBrush.InterpolationColors = blend;
                     g.FillRectangle(lineBrush, lineRect);
                 }
-
-                // Вертикальный акцентный индикатор слева от заголовка
-                int accentH = largeTitle ? 44 : 34;
-                int accentY = (rect.Height - accentH) / 2 - 2;
-                var pillRect = new Rectangle(22, accentY, 5, accentH);
-                using (var pillPath = CreateRoundedPath(pillRect, 2))
-                using (var pillBrush = new LinearGradientBrush(pillRect, AccentLime, AccentTurquoise, LinearGradientMode.Vertical))
-                {
-                    g.FillPath(pillBrush, pillPath);
-                }
-
-                // Текст заголовка и подзаголовка
-                float titleSize = largeTitle ? 17.5f : 12.5f;
-                using (var titleFont = CreateFont("Benzin-Bold", titleSize, FontStyle.Regular))
-                using (var subFont = CreateFont("Segoe UI", 9.2f, FontStyle.Regular))
-                using (var titleBrush = new SolidBrush(TextPrimary))
-                using (var subBrush = new SolidBrush(TextMuted))
-                {
-                    int textX = 38;
-                    int titleY = largeTitle ? 18 : 14;
-                    int subY = largeTitle ? 54 : 42;
-                    g.DrawString(title, titleFont, titleBrush, textX, titleY);
-                    if (!string.IsNullOrEmpty(subtitle))
-                    {
-                        g.DrawString(subtitle, subFont, subBrush, textX + 1, subY);
-                    }
-                }
             };
         }
 
         private static void DrawPulseWave(Graphics g, Rectangle rect)
         {
-            int waveStartX = Math.Max(rect.Width - 260, rect.Width / 2);
-            int waveEndX = rect.Width - 18;
+            int waveStartX = Math.Max(rect.Width - 240, rect.Width / 2);
+            int waveEndX = rect.Width - 20;
             if (waveEndX - waveStartX < 80) return;
 
             int midY = rect.Height / 2;
@@ -166,16 +141,15 @@ namespace FeedbackAnalyzer
                 new PointF(waveStartX + w * 0.31f, midY + 5),
                 new PointF(waveStartX + w * 0.40f, midY),
                 new PointF(waveStartX + w * 0.48f, midY),
-                new PointF(waveStartX + w * 0.54f, midY - 22),
-                new PointF(waveStartX + w * 0.61f, midY + 18),
-                new PointF(waveStartX + w * 0.68f, midY - 11),
+                new PointF(waveStartX + w * 0.54f, midY - 20),
+                new PointF(waveStartX + w * 0.61f, midY + 16),
+                new PointF(waveStartX + w * 0.68f, midY - 10),
                 new PointF(waveStartX + w * 0.74f, midY + 4),
                 new PointF(waveStartX + w * 0.80f, midY),
                 new PointF(waveEndX, midY)
             };
 
-            // Мягкое свечение (glow) под линией
-            using (var glowPen = new Pen(Color.FromArgb(42, AccentTurquoise), 6f))
+            using (var glowPen = new Pen(Color.FromArgb(40, AccentTurquoise), 5.5f))
             {
                 glowPen.LineJoin = LineJoin.Round;
                 glowPen.StartCap = LineCap.Round;
@@ -183,7 +157,6 @@ namespace FeedbackAnalyzer
                 g.DrawLines(glowPen, pts);
             }
 
-            // Основная градиентная линия пульса
             var waveRect = new Rectangle(waveStartX, 0, Math.Max(w, 1), Math.Max(rect.Height, 1));
             using (var waveBrush = new LinearGradientBrush(waveRect, AccentLime, AccentSky, LinearGradientMode.Horizontal))
             {
@@ -194,7 +167,7 @@ namespace FeedbackAnalyzer
                 };
                 waveBrush.InterpolationColors = blend;
 
-                using (var pen = new Pen(waveBrush, 2.2f))
+                using (var pen = new Pen(waveBrush, 2.1f))
                 {
                     pen.LineJoin = LineJoin.Round;
                     pen.StartCap = LineCap.Round;
@@ -204,7 +177,7 @@ namespace FeedbackAnalyzer
             }
         }
 
-        // Скругленная темная карточка с тонкой неоновой рамкой
+        // Скругленная темная карточка с тонкой рамкой и верхней акцентной полосой
         public static void StyleCardPanel(Panel panel, Color? topAccentColor = null, int radius = 12)
         {
             panel.BackColor = BgCard;
@@ -323,7 +296,6 @@ namespace FeedbackAnalyzer
                     }
                 }
 
-                // Текст кнопки по центру
                 using (var sf = new StringFormat { Alignment = StringAlignment.Center, LineAlignment = StringAlignment.Center })
                 using (var textBrush = new SolidBrush(btn.Enabled ? textColor : TextMuted))
                 {
@@ -342,7 +314,10 @@ namespace FeedbackAnalyzer
             }
         }
 
-        // Оформление TextBox в темную скругленную рамку с неоновой подсветкой при фокусе
+        /// <summary>
+        /// Оформление TextBox в темную скругленную рамку с полной прорисовкой всех 4 сторон.
+        /// Внутренний TextBox не перекрывает нижнюю границу рамки.
+        /// </summary>
         public static Panel StyleTextBox(TextBox txt, Color focusBorderColor)
         {
             Control parent = txt.Parent;
@@ -351,15 +326,17 @@ namespace FeedbackAnalyzer
             AnchorStyles origAnchor = txt.Anchor;
             int origTabIndex = txt.TabIndex;
 
+            int wrapperHeight = txt.Multiline ? origSize.Height : Math.Max(origSize.Height, 36);
+
             var wrapper = new Panel
             {
                 Location = origLoc,
-                Size = origSize,
+                Size = new Size(origSize.Width, wrapperHeight),
                 Anchor = origAnchor,
-                BackColor = BgInput,
-                Padding = txt.Multiline ? new Padding(10, 8, 10, 8) : new Padding(10, 7, 10, 5),
+                BackColor = parent != null ? parent.BackColor : BgCard,
                 TabIndex = origTabIndex,
-                TabStop = false
+                TabStop = false,
+                Cursor = Cursors.IBeam
             };
             EnableDoubleBuffering(wrapper);
 
@@ -368,19 +345,56 @@ namespace FeedbackAnalyzer
             txt.BorderStyle = BorderStyle.None;
             txt.BackColor = BgInput;
             txt.ForeColor = TextPrimary;
-            txt.Dock = DockStyle.Fill;
+
+            Action layoutInnerTextBox = () =>
+            {
+                if (txt.Multiline)
+                {
+                    txt.Location = new Point(10, 8);
+                    txt.Size = new Size(
+                        Math.Max(wrapper.Width - 20, 20),
+                        Math.Max(wrapper.Height - 16, 20));
+                }
+                else
+                {
+                    int textH = txt.PreferredHeight;
+                    int y = Math.Max(4, (wrapper.Height - textH) / 2);
+                    txt.Location = new Point(11, y);
+                    txt.Size = new Size(Math.Max(wrapper.Width - 22, 20), textH);
+                }
+            };
+
+            txt.Dock = DockStyle.None;
+            txt.Anchor = AnchorStyles.None;
 
             txt.Enter += (s, e) => { isFocused = true; wrapper.Invalidate(); };
             txt.Leave += (s, e) => { isFocused = false; wrapper.Invalidate(); };
+            wrapper.Click += (s, e) => txt.Focus();
+            wrapper.Resize += (s, e) =>
+            {
+                layoutInnerTextBox();
+                wrapper.Invalidate();
+            };
 
             wrapper.Paint += (s, e) =>
             {
                 Graphics g = e.Graphics;
                 g.SmoothingMode = SmoothingMode.AntiAlias;
-                var rect = new Rectangle(0, 0, wrapper.Width - 1, wrapper.Height - 1);
+
+                // Очищаем углы фоном родительской карточки
+                Color outerBg = wrapper.Parent != null ? wrapper.Parent.BackColor : BgCard;
+                using (var outerBrush = new SolidBrush(outerBg))
+                {
+                    g.FillRectangle(outerBrush, wrapper.ClientRectangle);
+                }
+
+                // Рисуем скругленный прямоугольник с отступом 1px, чтобы все 4 стороны не обрезались
+                var rect = new Rectangle(1, 1, wrapper.Width - 3, wrapper.Height - 3);
+                if (rect.Width <= 2 || rect.Height <= 2) return;
+
                 using (var path = CreateRoundedPath(rect, 8))
                 using (var fill = new SolidBrush(BgInput))
-                using (var pen = new Pen(isFocused ? focusBorderColor : BorderSubtle, isFocused ? 1.6f : 1.1f))
+                using (var pen = new Pen(isFocused ? focusBorderColor : BorderSubtle, isFocused ? 1.7f : 1.2f))
                 {
                     g.FillPath(fill, path);
                     g.DrawPath(pen, path);
@@ -392,6 +406,7 @@ namespace FeedbackAnalyzer
                 parent.Controls.Remove(txt);
                 wrapper.Controls.Add(txt);
                 parent.Controls.Add(wrapper);
+                layoutInnerTextBox();
                 wrapper.BringToFront();
             }
 
@@ -404,9 +419,9 @@ namespace FeedbackAnalyzer
             cmb.FlatStyle = FlatStyle.Flat;
             cmb.BackColor = BgInput;
             cmb.ForeColor = TextPrimary;
-            cmb.Font = CreateFont("Segoe UI", 10.5f, FontStyle.Regular);
+            cmb.Font = new Font("Segoe UI", 10.5f, FontStyle.Regular, GraphicsUnit.Point, ((byte)(204)));
             cmb.DrawMode = DrawMode.OwnerDrawFixed;
-            cmb.ItemHeight = 26;
+            cmb.ItemHeight = 28;
             cmb.DrawItem -= DrawDarkComboBoxItem;
             cmb.DrawItem += DrawDarkComboBoxItem;
         }
@@ -443,7 +458,7 @@ namespace FeedbackAnalyzer
                 TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis);
         }
 
-        // Темная современная таблица DataGridView
+        // Темная современная таблица DataGridView с переносом строк и прокруткой
         public static void StyleDataGridView(DataGridView dgv)
         {
             dgv.BackgroundColor = BgCard;
@@ -454,6 +469,7 @@ namespace FeedbackAnalyzer
             dgv.EnableHeadersVisualStyles = false;
             dgv.AllowUserToResizeRows = false;
             dgv.MultiSelect = false;
+            dgv.ScrollBars = ScrollBars.Both;
 
             dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
@@ -462,21 +478,26 @@ namespace FeedbackAnalyzer
             dgv.ColumnHeadersDefaultCellStyle.ForeColor = AccentTurquoise;
             dgv.ColumnHeadersDefaultCellStyle.SelectionBackColor = Color.FromArgb(13, 22, 36);
             dgv.ColumnHeadersDefaultCellStyle.SelectionForeColor = AccentTurquoise;
-            dgv.ColumnHeadersDefaultCellStyle.Font = CreateFont("Bebas Neue Cyrillic", 13f, FontStyle.Regular);
+            dgv.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 9.75f, FontStyle.Bold, GraphicsUnit.Point, ((byte)(204)));
             dgv.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 8, 0);
 
-            dgv.RowTemplate.Height = 34;
+            dgv.RowTemplate.Height = 36;
+            dgv.RowTemplate.MinimumHeight = 36;
             dgv.DefaultCellStyle.BackColor = BgCard;
             dgv.DefaultCellStyle.ForeColor = TextPrimary;
             dgv.DefaultCellStyle.SelectionBackColor = SelectionBg;
             dgv.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.DefaultCellStyle.Font = CreateFont("Segoe UI", 9.75f, FontStyle.Regular);
-            dgv.DefaultCellStyle.Padding = new Padding(8, 2, 8, 2);
+            dgv.DefaultCellStyle.Font = new Font("Segoe UI", 9.75f, FontStyle.Regular, GraphicsUnit.Point, ((byte)(204)));
+            dgv.DefaultCellStyle.Padding = new Padding(8, 6, 8, 6);
+            dgv.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
 
             dgv.AlternatingRowsDefaultCellStyle.BackColor = BgCardAlt;
             dgv.AlternatingRowsDefaultCellStyle.ForeColor = TextPrimary;
             dgv.AlternatingRowsDefaultCellStyle.SelectionBackColor = SelectionBg;
             dgv.AlternatingRowsDefaultCellStyle.SelectionForeColor = Color.White;
+            dgv.AlternatingRowsDefaultCellStyle.WrapMode = DataGridViewTriState.True;
+
+            dgv.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
 
             EnableDoubleBuffering(dgv);
         }
@@ -495,7 +516,6 @@ namespace FeedbackAnalyzer
             }
             catch
             {
-                // Игнорируем, если свойство недоступно
             }
         }
 

@@ -1,95 +1,160 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.SQLite;
 using System.Globalization;
 using System.IO;
-using System.Text;
 
 namespace FeedbackAnalyzer
 {
+    /// <summary>
+    /// Слой доступа к данным: хранение отзывов в базе данных SQLite (feedback.db).
+    /// </summary>
     public static class ReviewStorage
     {
-        private static readonly string FilePath =
-            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "reviews.csv");
+        public const string DatabaseFileName = "feedback.db";
 
+        private static readonly string DatabasePath =
+            Path.Combine(AppDomain.CurrentDomain.BaseDirectory, DatabaseFileName);
+
+        private static readonly string ConnectionString =
+            "Data Source=" + DatabasePath + ";Version=3;";
+
+        public static string DatabaseFullPath
+        {
+            get { return DatabasePath; }
+        }
+
+        /// <summary>
+        /// Создает базу данных и таблицу reviews при первом запуске,
+        /// а также заполняет ее демонстрационными записями.
+        /// </summary>
+        public static void InitializeDatabase()
+        {
+            using (var connection = new SQLiteConnection(ConnectionString))
+            {
+                connection.Open();
+
+                using (var command = connection.CreateCommand())
+                {
+                    command.CommandText = @"
+CREATE TABLE IF NOT EXISTS reviews (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    review_date TEXT    NOT NULL,
+    author      TEXT    NOT NULL,
+    category    TEXT    NOT NULL CHECK (category IN ('Сервис', 'Качество товара', 'Скорость работы', 'ИТ-поддержка')),
+    rating      INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    comment     TEXT    NOT NULL,
+    created_at  TEXT    NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_reviews_category ON reviews(category);
+CREATE INDEX IF NOT EXISTS idx_reviews_rating   ON reviews(rating);
+CREATE INDEX IF NOT EXISTS idx_reviews_date     ON reviews(review_date);";
+                    command.ExecuteNonQuery();
+                }
+
+                if (CountRows(connection) == 0)
+                    SeedInitialData(connection);
+            }
+        }
+
+        /// <summary>
+        /// Загружает все отзывы из базы данных, упорядоченные по идентификатору.
+        /// </summary>
         public static List<Review> LoadReviews()
         {
+            InitializeDatabase();
+
             var reviews = new List<Review>();
 
-            if (!File.Exists(FilePath))
+            using (var connection = new SQLiteConnection(ConnectionString))
             {
-                SeedInitialData();
-            }
+                connection.Open();
 
-            string[] lines = File.ReadAllLines(FilePath, Encoding.UTF8);
-
-            for (int i = 1; i < lines.Length; i++)
-            {
-                string line = lines[i];
-                if (string.IsNullOrWhiteSpace(line))
-                    continue;
-
-                string[] parts = line.Split(';');
-                if (parts.Length < 5)
-                    continue;
-
-                DateTime date;
-                int rating;
-
-                if (!DateTime.TryParseExact(parts[0].Trim(), "dd.MM.yyyy",
-                    CultureInfo.InvariantCulture, DateTimeStyles.None, out date))
-                    continue;
-
-                if (!int.TryParse(parts[3].Trim(), out rating))
-                    continue;
-
-                reviews.Add(new Review
+                using (var command = connection.CreateCommand())
                 {
-                    Date = date,
-                    Author = parts[1],
-                    Category = parts[2],
-                    Rating = rating,
-                    Comment = parts[4]
-                });
+                    command.CommandText = @"
+SELECT id, review_date, author, category, rating, comment
+FROM reviews
+ORDER BY id;";
+
+                    using (var reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            DateTime date;
+                            if (!DateTime.TryParseExact(
+                                Convert.ToString(reader["review_date"]),
+                                "yyyy-MM-dd",
+                                CultureInfo.InvariantCulture,
+                                DateTimeStyles.None,
+                                out date))
+                            {
+                                continue;
+                            }
+
+                            reviews.Add(new Review
+                            {
+                                Id = Convert.ToInt32(reader["id"]),
+                                Date = date,
+                                Author = Convert.ToString(reader["author"]),
+                                Category = Convert.ToString(reader["category"]),
+                                Rating = Convert.ToInt32(reader["rating"]),
+                                Comment = Convert.ToString(reader["comment"])
+                            });
+                        }
+                    }
+                }
             }
 
             return reviews;
         }
 
+        /// <summary>
+        /// Добавляет новый отзыв в базу данных с помощью параметризованного запроса.
+        /// </summary>
         public static void SaveReview(Review review)
         {
-            bool fileExists = File.Exists(FilePath);
+            if (review == null)
+                throw new ArgumentNullException("review");
 
-            using (var writer = new StreamWriter(FilePath, true, new UTF8Encoding(true)))
+            InitializeDatabase();
+
+            using (var connection = new SQLiteConnection(ConnectionString))
             {
-                if (!fileExists)
+                connection.Open();
+
+                using (var command = connection.CreateCommand())
                 {
-                    writer.WriteLine("Date;Author;Category;Rating;Comment");
+                    command.CommandText = @"
+INSERT INTO reviews (review_date, author, category, rating, comment)
+VALUES (@date, @author, @category, @rating, @comment);";
+
+                    command.Parameters.AddWithValue("@date", review.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+                    command.Parameters.AddWithValue("@author", review.Author);
+                    command.Parameters.AddWithValue("@category", review.Category);
+                    command.Parameters.AddWithValue("@rating", review.Rating);
+                    command.Parameters.AddWithValue("@comment", review.Comment);
+                    command.ExecuteNonQuery();
                 }
 
-                string line = string.Format("{0};{1};{2};{3};{4}",
-                    review.Date.ToString("dd.MM.yyyy"),
-                    Sanitize(review.Author),
-                    Sanitize(review.Category),
-                    review.Rating,
-                    Sanitize(review.Comment));
-
-                writer.WriteLine(line);
+                using (var idCommand = connection.CreateCommand())
+                {
+                    idCommand.CommandText = "SELECT last_insert_rowid();";
+                    review.Id = Convert.ToInt32(idCommand.ExecuteScalar());
+                }
             }
         }
 
-        private static string Sanitize(string text)
+        private static int CountRows(SQLiteConnection connection)
         {
-            if (string.IsNullOrEmpty(text))
-                return string.Empty;
-
-            return text
-                .Replace(";", ",")
-                .Replace("\r\n", " ")
-                .Replace("\n", " ")
-                .Replace("\r", " ")
-                .Trim();
+            using (var command = connection.CreateCommand())
+            {
+                command.CommandText = "SELECT COUNT(*) FROM reviews;";
+                return Convert.ToInt32(command.ExecuteScalar());
+            }
         }
-        private static void SeedInitialData()
+
+        private static void SeedInitialData(SQLiteConnection connection)
         {
             var demoReviews = new List<Review>
             {
@@ -101,9 +166,30 @@ namespace FeedbackAnalyzer
                 new Review { Date = new DateTime(2026, 12, 6), Author = "Ольга Н.", Category = "Скорость работы", Rating = 2, Comment = "Очередь на кассе двигалась очень медленно." }
             };
 
-            foreach (var item in demoReviews)
+            using (var transaction = connection.BeginTransaction())
             {
-                SaveReview(item);
+                foreach (var item in demoReviews)
+                    InsertReview(connection, transaction, item);
+
+                transaction.Commit();
+            }
+        }
+
+        private static void InsertReview(SQLiteConnection connection, SQLiteTransaction transaction, Review review)
+        {
+            using (var command = connection.CreateCommand())
+            {
+                command.Transaction = transaction;
+                command.CommandText = @"
+INSERT INTO reviews (review_date, author, category, rating, comment)
+VALUES (@date, @author, @category, @rating, @comment);";
+
+                command.Parameters.AddWithValue("@date", review.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
+                command.Parameters.AddWithValue("@author", review.Author);
+                command.Parameters.AddWithValue("@category", review.Category);
+                command.Parameters.AddWithValue("@rating", review.Rating);
+                command.Parameters.AddWithValue("@comment", review.Comment);
+                command.ExecuteNonQuery();
             }
         }
     }

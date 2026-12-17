@@ -5,6 +5,9 @@ namespace FeedbackAnalyzer
 {
     public class Review
     {
+        [Browsable(false)]
+        public int Id { get; set; }
+
         [DisplayName("Дата")]
         public string DateText
         {

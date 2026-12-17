@@ -14,7 +14,8 @@ namespace FeedbackAnalyzer
         private void ApplyTheme()
         {
             EchoTheme.StyleForm(this);
-            EchoTheme.AttachPulseHeader(pnlHeader, "ECHOPULSE", "Модуль оценки удовлетворенности пользователей", true);
+            // showPulse: false — без линии пульса; заголовок lblHeaderTitle редактируется прямо в конструкторе!
+            EchoTheme.StyleHeaderPanel(pnlHeader, showPulse: false);
             EchoTheme.StylePrimaryButton(btnGuest, EchoTheme.AccentLime, EchoTheme.AccentTurquoise, 12);
             EchoTheme.StyleSecondaryButton(btnAdmin, EchoTheme.AccentSky, 12);
         }

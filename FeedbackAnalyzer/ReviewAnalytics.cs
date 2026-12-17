@@ -6,6 +6,9 @@ namespace FeedbackAnalyzer
 {
     public static class ReviewAnalytics
     {
+        public const int MinCommentLength = 5;
+        public const int MaxCommentLength = 500;
+
         public static readonly string[] Categories =
         {
             "Сервис",
@@ -35,6 +38,12 @@ namespace FeedbackAnalyzer
                 return false;
             }
 
+            if (author.Trim().Length > 60)
+            {
+                errorMessage = "Ошибка: поле «ФИО / Никнейм» не должно превышать 60 символов.";
+                return false;
+            }
+
             if (string.IsNullOrWhiteSpace(dateText) ||
                 !DateTime.TryParseExact(dateText.Trim(), "dd.MM.yyyy",
                 CultureInfo.InvariantCulture, DateTimeStyles.None, out parsedDate))
@@ -49,7 +58,7 @@ namespace FeedbackAnalyzer
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(category))
+            if (string.IsNullOrWhiteSpace(category) || Array.IndexOf(Categories, category) < 0)
             {
                 errorMessage = "Ошибка: выберите категорию оценки из списка.";
                 return false;
@@ -63,9 +72,15 @@ namespace FeedbackAnalyzer
                 return false;
             }
 
-            if (string.IsNullOrWhiteSpace(comment) || comment.Trim().Length < 5)
+            if (string.IsNullOrWhiteSpace(comment) || comment.Trim().Length < MinCommentLength)
             {
-                errorMessage = "Ошибка: введите текст отзыва (минимум 5 символов).";
+                errorMessage = string.Format("Ошибка: введите текст отзыва (минимум {0} символов).", MinCommentLength);
+                return false;
+            }
+
+            if (comment.Trim().Length > MaxCommentLength)
+            {
+                errorMessage = string.Format("Ошибка: текст отзыва не должен превышать {0} символов.", MaxCommentLength);
                 return false;
             }
 
@@ -156,5 +171,42 @@ namespace FeedbackAnalyzer
 
             return result;
         }
+
+        // Сортировка списка отзывов по дате или оценке
+        public static List<Review> SortReviews(List<Review> reviews, string sortMode)
+        {
+            var sorted = new List<Review>();
+            if (reviews == null)
+                return sorted;
+
+            sorted.AddRange(reviews);
+
+            switch (sortMode)
+            {
+                case "Дата: сначала новые":
+                    sorted.Sort((a, b) => b.Date.CompareTo(a.Date));
+                    break;
+                case "Дата: сначала старые":
+                    sorted.Sort((a, b) => a.Date.CompareTo(b.Date));
+                    break;
+                case "Оценка: от 5 к 1":
+                    sorted.Sort((a, b) =>
+                    {
+                        int cmp = b.Rating.CompareTo(a.Rating);
+                        return cmp != 0 ? cmp : b.Date.CompareTo(a.Date);
+                    });
+                    break;
+                case "Оценка: от 1 к 5":
+                    sorted.Sort((a, b) =>
+                    {
+                        int cmp = a.Rating.CompareTo(b.Rating);
+                        return cmp != 0 ? cmp : b.Date.CompareTo(a.Date);
+                    });
+                    break;
+            }
+
+            return sorted;
+        }
+
     }
 }

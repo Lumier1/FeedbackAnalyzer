@@ -15,7 +15,7 @@ namespace FeedbackAnalyzer
         private void ApplyTheme()
         {
             EchoTheme.StyleForm(this);
-            EchoTheme.AttachPulseHeader(pnlHeader, "ОСТАВИТЬ ОТЗЫВ", "Обратная связь EchoPulse  •  Конфиденциальная отправка", false);
+            EchoTheme.StyleHeaderPanel(pnlHeader, showPulse: false);
             EchoTheme.StyleCardPanel(pnlCard, EchoTheme.AccentTurquoise, 12);
 
             EchoTheme.StyleTextBox(txtAuthor, EchoTheme.AccentTurquoise);
@@ -31,9 +31,30 @@ namespace FeedbackAnalyzer
         private void InitializeFormDefaults()
         {
             txtDate.Text = DateTime.Today.ToString("dd.MM.yyyy");
+            txtComment.MaxLength = ReviewAnalytics.MaxCommentLength;
             cmbCategory.Items.Clear();
             cmbCategory.Items.AddRange(ReviewAnalytics.Categories);
             cmbCategory.SelectedIndex = -1; // По умолчанию пусто, чтобы можно было проверить валидацию
+            UpdateCharCounter();
+        }
+
+        private void txtComment_TextChanged(object sender, EventArgs e)
+        {
+            UpdateCharCounter();
+        }
+
+        private void UpdateCharCounter()
+        {
+            int len = txtComment.Text.Trim().Length;
+            int max = ReviewAnalytics.MaxCommentLength;
+            lblCharCount.Text = string.Format("{0} / {1} символов", len, max);
+
+            if (len >= max)
+                lblCharCount.ForeColor = EchoTheme.CriticalAccent;
+            else if (len >= ReviewAnalytics.MinCommentLength)
+                lblCharCount.ForeColor = EchoTheme.AccentLime;
+            else
+                lblCharCount.ForeColor = EchoTheme.TextMuted;
         }
 
         private void btnSubmit_Click(object sender, EventArgs e)
@@ -84,6 +105,7 @@ namespace FeedbackAnalyzer
                 cmbCategory.SelectedIndex = -1;
                 txtRating.Clear();
                 txtComment.Clear();
+                UpdateCharCounter();
             }
             catch (Exception ex)
             {
