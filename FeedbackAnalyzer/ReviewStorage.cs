@@ -25,11 +25,14 @@ namespace FeedbackAnalyzer
         }
 
         /// <summary>
-        /// Создает базу данных и таблицу reviews при первом запуске,
-        /// а также заполняет ее демонстрационными записями.
+        /// Создает базу данных и таблицу reviews при первом запуске.
+        /// Демонстрационные записи добавляются только один раз - когда файл базы
+        /// создается впервые; удаленные пользователем отзывы не восстанавливаются.
         /// </summary>
         public static void InitializeDatabase()
         {
+            bool isNewDatabase = !File.Exists(DatabasePath);
+
             using (var connection = new SQLiteConnection(ConnectionString))
             {
                 connection.Open();
@@ -52,7 +55,7 @@ CREATE INDEX IF NOT EXISTS idx_reviews_date     ON reviews(review_date);";
                     command.ExecuteNonQuery();
                 }
 
-                if (CountRows(connection) == 0)
+                if (isNewDatabase && CountRows(connection) == 0)
                     SeedInitialData(connection);
             }
         }
